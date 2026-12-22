@@ -13,9 +13,10 @@ most complete or most "correct" answer:
 - Keep code short and readable, using the same libraries and idioms the course notebooks use (pandas,
   seaborn, matplotlib, scipy.stats, statsmodels formula API, scikit-learn). Don't introduce new libraries or
   advanced tricks when a course-style approach exists.
-- When code uses a function the user is likely unfamiliar with (i.e. not already used in the course
-  notebooks, e.g. `np.select`), add a short multi-line `"""..."""` comment right below it briefly explaining
-  what it does and how its arguments are used, for example:
+- For every function that matters for the exam, add a short multi-line `"""..."""` comment right below
+  it, even if earlier course notebooks already used it. Say what it does, its key arguments and what it
+  returns. These strings are the raw material for the coding cheat sheet (see "Exam preparation"), so
+  write them to be understood without the surrounding notebook. For example:
   ```python
   df['group'] = np.select([df.age < 25, df.age < 40], ['young', 'middle'], default='old')
   """
@@ -27,6 +28,31 @@ most complete or most "correct" answer:
   ```
 - Point out *why* a result matters (interpretation of coefficients, p-values, confounders, metric choice),
   since that is what the course and exams test.
+
+## Exam preparation
+
+Final exam: Tue 12 Jan 2027 (details in `../Exam/README.md`). The user prepares in two steps:
+
+1. **Now: finish series 07–11**, following the learning-help rules above.
+2. **Then: a cheat sheet for the coding part**, built once all exercises are done.
+   - Sources: the exercise notebooks 00–11, the user's answers, and above all the `"""..."""` strings.
+   - Location: `../Revision/`, the user's own folder, which course updates never touch.
+   - Format: written as a notebook or markdown, then exported to a printable PDF.
+   - Organized by task, not by module: load & clean, plots, descriptive stats & tests,
+     regression (statsmodels), causal analysis & matching, supervised learning & metrics,
+     clustering & dimensionality reduction, text, networks. Tag each snippet with its
+     source module, e.g. `[06]`.
+   - Only packages from `../Exam/requirements.txt`. spaCy/gensim (module 09) and PySpark
+     (module 11) are not in the exam environment: keep their scikit-learn/pandas parts
+     (e.g. `CountVectorizer`, string methods) and leave the rest out.
+   - Snippets short and course-style, with a one-line explanation, so the user can
+     rewrite them without AI.
+   - Still open: the exam README allows "lecture slides and lab notebooks" in the coding
+     part but doesn't mention personal notes. Ask the course staff on Ed before relying on it.
+
+**Out of scope: the MCQ (written) part of the exam.** The user prepares it entirely on their own.
+Don't work on it, don't suggest MCQ summaries or theory sheets, and don't add MCQ material to the
+cheat sheet. Focus only on the exercises and the coding part.
 
 ## Plotting style
 
@@ -80,8 +106,7 @@ Notes:
 - The git root is the parent `ADA/` folder. Sibling folders there (`../Homework`, `../assets`,
   `../ada2026-ada-2026-project-group-80`, `../project_spADAman`) are separate course work (homework, group
   project), not part of these exercises.
-- `../Exam/` (from upstream): final exam info. `README.md` has the date (Tue 12 Jan 2027, MCQ on paper +
-  2 h coding notebook), rules and submission instructions; `exam_dryrun.ipynb` checks the environment;
-  `requirements.txt` lists the only allowed packages (numpy, pandas, scipy, statsmodels, scikit-learn,
-  networkx, matplotlib, seaborn). AI tools are not allowed during the exam, so when helping the user
-  prepare, stick to these libraries and make sure they can reproduce the code on their own.
+- `../Exam/` (from upstream): `README.md` has the exam rules and submission instructions;
+  `exam_dryrun.ipynb` checks the environment; `requirements.txt` lists the only allowed packages (numpy,
+  pandas, scipy, statsmodels, scikit-learn, networkx, matplotlib, seaborn). AI tools are not allowed
+  during the exam, so stick to these packages (see "Exam preparation").
