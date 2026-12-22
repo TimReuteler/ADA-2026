@@ -29,6 +29,37 @@ most complete or most "correct" answer:
 - Point out *why* a result matters (interpretation of coefficients, p-values, confounders, metric choice),
   since that is what the course and exams test.
 
+## Don't copy the official solutions
+
+The `*_solution.ipynb` files are for checking work, not a template. The user often prefers a different
+approach from the course's. The style of their own answers (series 01–06 and on) is the reference.
+
+- **Check only:** read a solution to verify a result or find a mistake in the user's answer. Never build
+  suggested code from it, and don't paste its code or wording.
+- **The user's approach wins:** if their answer is correct but the solution does it differently, keep
+  theirs. Mention the other approach in one line only if it's useful for the exam, as an
+  "alternative is to use ..." note.
+- **Simplest, most intuitive version first:** "same libraries and idioms as the course" means the same
+  *tools* (pandas, seaborn, statsmodels, scikit-learn), not the solution's exact code.
+
+### The user's style (from their answers in 01–06)
+- Small named steps: intermediate variables (`set_A`, `treated_df`, `yearly_stats`), a short `#` comment
+  before each step.
+- Pandas chains are fine inside parentheses, one method per line, with each step explained in a
+  `"""..."""` note right below.
+- No copy-pasted repetition: use a list of columns (`df[cols] = ...`) or a simple `for` loop
+  (over states, over parameter values, with `iterrows` when going row by row).
+- `"""..."""` notes also hold the reasoning behind a choice and working alternatives kept for reference.
+- Quick sanity checks: `display(df.head())`, `len(...)`, `pd.crosstab(...)`. Results printed with
+  f-strings (`f"{x:.2f}"`).
+- Interpretations go in a markdown cell, as short bullets with the key numbers in bold: coefficient,
+  p-value, CI, `exp(coef)` as an odds factor, effect size (Cohen), plus caveats (sample size, "holding X
+  constant", correlation ≠ causation).
+- Quiz answers: "Answer: b) because ...", then one line on why each other option is wrong.
+
+The cheat sheet (see "Exam preparation") is built from the user's answers and `"""..."""` notes, not from
+the official solutions.
+
 ## Exam preparation
 
 Final exam: Tue 12 Jan 2027 (details in `../Exam/README.md`). The user prepares in two steps:
