@@ -57,6 +57,29 @@ approach from the course's. The style of their own answers (series 01–06 and o
   constant", correlation ≠ causation).
 - Quiz answers: "Answer: b) because ...", then one line on why each other option is wrong.
 
+### Preferred idioms (one way per task, used consistently)
+The course notebooks often do the same thing in several ways. Stick to these, in suggestions,
+corrections and code checks alike, unless the user decides otherwise:
+- **Whole-column operations instead of loops** when the same operation applies to every column or row
+  (e.g. standardization: `(X - X_train.mean()) / X_train.std()`).
+- **Plot arrays in one call** with `[:, 0]` / `[:, 1]` slicing, not a loop over points
+  (e.g. centroids: `plt.scatter(centers[:, 0], centers[:, 1], ...)`).
+- **Reassign instead of `inplace=True`**: `df = df.dropna()`.
+- **0/1 labels**: `(df["col"] == value).astype(int)`.
+- **Train/test split without sklearn**: `df.sample(frac=0.8, random_state=...)` + `df.drop(index=train.index)`.
+- **fit on train, transform/apply on test** (scaling, PCA); never use test-set statistics.
+- **`fit_predict`** when only the labels are needed; **`fit` + attributes** (`labels_`, `cluster_centers_`,
+  `coef_`) when more than one result is needed.
+- **Counts / confusion matrix**: `pd.crosstab(...)`, shown with `sns.heatmap(..., annot=True, fmt="d")`.
+- **Best setting from a sweep**: `values[np.argmax(scores)]`.
+- **Collecting loop results**: a list of dicts turned into a DataFrame, one row per iteration:
+  `results.append({"k": k, "score": score})`, then `results = pd.DataFrame(results)`; plot with
+  `data=results` and column names.
+- **Grid of plots over a parameter**: `fig, axs = plt.subplots(n_rows, n_columns)`, `axs = axs.flatten()`,
+  `for i, value in enumerate(values)`, plot on `axs[i]`; hide unused subplots with `ax.axis("off")`.
+  Template in the 08 notebook (below the DBSCAN eps grid).
+- A `"""..."""` note never ends a cell (Jupyter would print it); end with `""";` or put the note higher up.
+
 The cheat sheet (see "Exam preparation") is built from the user's answers and `"""..."""` notes, not from
 the official solutions.
 
